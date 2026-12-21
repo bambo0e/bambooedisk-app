@@ -1,0 +1,28 @@
+bambooedisk 1.1.4
+
+The original project and source modifications are available under Apache-2.0.
+For the combined desktop program see GPL-3.0.txt. Third-party components
+are distributed under their own licenses. Corresponding sources and build scripts
+for this version are at https://github.com/bambo0e/bambooedisk-app/tree/v1.1.4
+
+Desktop video playback
+  vlcj 4.12.1 and vlcj-natives 4.12.0, GNU GPL v3
+  https://repo.maven.apache.org/maven2/uk/co/caprica/vlcj/4.12.1/vlcj-4.12.1-sources.jar
+  https://repo.maven.apache.org/maven2/uk/co/caprica/vlcj-natives/4.12.0/vlcj-natives-4.12.0-sources.jar
+  VideoLAN VLC, libVLC and plugins, LGPL/GPL. Unmodified libraries from:
+  https://download.videolan.org/pub/videolan/vlc/3.0.21/ (Windows)
+  https://download.videolan.org/pub/videolan/vlc/3.0.24/ (macOS)
+  https://download.videolan.org/pub/videolan/vlc/3.0.21/vlc-3.0.21.tar.xz
+  https://download.videolan.org/pub/videolan/vlc/3.0.24/vlc-3.0.24.tar.xz
+
+Telegram integration
+  TDLight Java 3.5.5+td.1.8.66 (LGPL v3), TDLight natives 4.0.591
+  https://github.com/tdlight-team/tdlight-java
+  https://github.com/tdlight-team/tdlight-java-natives
+  TDLib (Boost Software License 1.0), https://github.com/tdlib/td
+
+Desktop runtime
+  Eclipse Temurin 21, distributed with its runtime legal notices
+  https://github.com/adoptium/temurin21-binaries/releases
+
+See NOTICE and ui/src/commonMain/composeResources/files/Inter-Tight-OFL.txt for fonts.

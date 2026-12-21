@@ -1,0 +1,11 @@
+<resources>
+    <string name="pc_files_upload">Upload to drive</string>
+    <string name="pc_files_save">Save to computer</string>
+    <string name="pc_files_reveal">Show in folder</string>
+    <string name="pc_files_destination">Save location</string>
+    <string name="pc_files_all">All files</string>
+    <string name="pc_files_more">More</string>
+    <string name="pc_files_empty">No files of this type on this drive yet</string>
+    <string name="pc_files_scope">Entire drive</string>
+    <string name="pc_files_types">More file types</string>
+</resources>

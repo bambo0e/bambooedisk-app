@@ -1,0 +1,7 @@
+<resources>
+    <string name="settings_index_drive">My drive</string>
+    <string name="settings_index_app">App</string>
+    <string name="settings_index_system">System</string>
+    <string name="settings_index_help">Help</string>
+    <string name="settings_guide_summary">Private channel, photos and automatic backup</string>
+</resources>

@@ -1,0 +1,16 @@
+<resources>
+    <string name="quick_guide_title">Quick guide</string>
+    <string name="quick_guide_step">Step %1$d of %2$d</string>
+    <string name="quick_guide_skip">Skip</string>
+    <string name="quick_guide_next">Next</string>
+    <string name="quick_guide_done">Got it</string>
+    <string name="quick_guide_channel_title">Your private Telegram channel</string>
+    <string name="quick_guide_channel_body">After signing in, open your drive or create a new one. Your files are stored in messages in a private channel in your Telegram account.</string>
+    <string name="quick_guide_channel_hint">Keep the channel private. Avoid adding subscribers or deleting messages with files.</string>
+    <string name="quick_guide_files_title">Photos and files</string>
+    <string name="quick_guide_files_body">%1$s groups photos and videos by date. In %2$s, you can find the same items in folders alongside your documents.</string>
+    <string name="quick_guide_files_hint">To add a file, open %1$s, tap “+” and choose “%2$s”.</string>
+    <string name="quick_guide_backup_title">Optional automatic backup</string>
+    <string name="quick_guide_backup_body">Automatic backup is off by default. If you turn it on and select folders, your drive copies both existing and new files from them.</string>
+    <string name="quick_guide_backup_hint">You can change this later in %1$s → %2$s.</string>
+</resources>

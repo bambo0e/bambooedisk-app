@@ -1,0 +1,7 @@
+<resources>
+    <string name="settings_index_drive">Мой диск</string>
+    <string name="settings_index_app">Приложение</string>
+    <string name="settings_index_system">Система</string>
+    <string name="settings_index_help">Справка</string>
+    <string name="settings_guide_summary">Личный канал, фото и автозагрузка</string>
+</resources>

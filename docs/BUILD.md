@@ -1,0 +1,49 @@
+# Сборка bambooedisk
+
+Нужны JDK 21, Git и доступ к репозиториям зависимостей. Для Android установите Android SDK Platform 37.2 и Build Tools 37.0.0, задайте `ANDROID_HOME` или `sdk.dir` в локальном `local.properties`. В Windows используйте PowerShell и `.\gradlew.bat`, в macOS — `./gradlew`.
+
+```sh
+git clone https://github.com/bambo0e/bambooedisk-app.git
+cd bambooedisk-app
+```
+
+### Попробовать без аккаунта
+
+```powershell
+.\gradlew.bat :desktop:run -PbambooMode=preview
+```
+
+Preview использует демонстрационные данные. Режим явно игнорирует заданные реквизиты Telegram. Для образа Apple Silicon смотрите [инструкцию для macOS](Apple-macOS.ru.md).
+
+### Подключить Telegram
+
+Зарегистрируйте **собственное приложение** по [инструкции Telegram](https://core.telegram.org/api/obtaining_api_id). В корне проекта создайте локальный файл `local.properties` и замените оба заполнителя.
+
+```properties
+BAMBOO_API_ID=<числовой идентификатор приложения>
+BAMBOO_API_HASH=<хеш приложения>
+```
+
+Можно задать эти же две переменные в окружении сборки. Значения попадают в бинарные файлы и могут быть извлечены. Не коммитьте локальные настройки, сборки, логи и файлы сессий. Соблюдайте [условия Telegram API](https://core.telegram.org/api/terms).
+
+### Собрать приложение
+
+| Платформа | Команда |
+| --- | --- |
+| Windows x64, MSI и EXE | `.\build-bamboo.ps1 -Mode Connected -Target Windows -Release` |
+| Android 8+, тестовый APK | `.\build-bamboo.ps1 -Mode Connected -Target Android` |
+| Android 8+, подписанный APK | `.\build-bamboo.ps1 -Mode Connected -Target Android -Release` |
+| macOS, Apple Silicon | `python3 build-macos.py dmg --mode connected` |
+
+Для Windows нужны JDK с jpackage и WiX 3 в PATH. Сценарий PowerShell копирует результаты в `build/bambooedisk/Connected/` и создаёт файлы SHA-256. Для Android Release задайте `KEYSTORE_FILE` (абсолютный путь), `KEYSTORE_PASSWORD`, `KEY_ALIAS` и `KEY_PASSWORD` в окружении. Для обновлений используйте тот же ключ подписи. Храните резервную копию отдельно от Git.
+
+Для Android без PowerShell выполните `./gradlew :android:assembleDebug -PsplitAbis=false -PbambooMode=connected`. APK будет в `android/build/outputs/apk/debug/`.
+
+### Проверить изменения
+
+```sh
+./gradlew :ui:desktopTest :shared:desktopTest :desktop:test :android:testDebugUnitTest -PbambooMode=preview -PsplitAbis=false
+python3 -B tools/test-macos.py
+```
+
+Рендеры экранов находятся в `ui/build/reports/bamboo/`. Проверьте узкое окно, светлую и тёмную темы, клавиатуру и крупный шрифт. Перед публикацией снимков убедитесь, что на них нет данных реального аккаунта.

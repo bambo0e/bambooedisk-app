@@ -1,0 +1,29 @@
+bambooedisk for Windows, Android and macOS
+
+Based on TeleDrive by Mahmudul Hasan Khan (Mahmud0808).
+Copyright 2026 Mahmudul Hasan Khan. Apache License 2.0, see LICENSE.
+Upstream https://github.com/Mahmud0808/TeleDrive
+Base revision 5126d7db4be2e68ab0b181bda5aaa206a0585719.
+
+bambooedisk changes the application identity, storage channel discovery and
+validation, sign-in flow, backup consent, Russian UI, theme, icons, update
+behavior, packaging, documentation and tests. The original project does not
+publish or support this build.
+
+The bambo0e brand, mark and Bambo0e Display are from https://bambooe-sites.ru/
+and used for the owner's bambooedisk project. No separate permission to
+redistribute those assets is implied by the license of the original code.
+The Bamboo Display Regular and SemiBold UI faces adapt the original outlines
+and add lowercase, punctuation and other glyphs. See tools/fonts/bamboo_display.py.
+Inter Tight by The Inter Project Authors is bundled under the SIL OFL 1.1.
+See ui/src/commonMain/composeResources/files/Inter-Tight-OFL.txt.
+
+This unofficial client uses the Telegram API. Telegram is a separate service.
+Third-party libraries, TDLib, TDLight and the VLC components retain their
+respective licenses.
+
+Desktop distributions include vlcj and vlcj-natives (GPL version 3).
+The combined desktop application is distributed under GPL version 3.
+Apache-2.0 continues to apply to the original TeleDrive code and the
+bambooedisk source modifications. See licenses/ for component notices.
+Matching source: https://github.com/bambo0e/bambooedisk-app

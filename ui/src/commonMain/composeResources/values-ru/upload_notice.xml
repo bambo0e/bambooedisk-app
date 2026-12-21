@@ -1,0 +1,7 @@
+<resources>
+    <string name="home_upload_complete">Всё загружено</string>
+    <string name="home_upload_running">Загрузка файлов</string>
+    <string name="home_upload_queued">Файлы в очереди</string>
+    <string name="home_upload_problem">Не удалось загрузить файлы</string>
+    <string name="home_upload_awaiting_save">Файлы готовы к загрузке</string>
+</resources>

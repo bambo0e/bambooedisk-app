@@ -1,0 +1,11 @@
+<resources>
+    <string name="pc_files_upload">Загрузить на диск</string>
+    <string name="pc_files_save">Сохранить на ПК</string>
+    <string name="pc_files_reveal">Показать в папке</string>
+    <string name="pc_files_destination">Куда сохранять</string>
+    <string name="pc_files_all">Все файлы</string>
+    <string name="pc_files_more">Ещё</string>
+    <string name="pc_files_empty">На диске пока нет файлов этого типа</string>
+    <string name="pc_files_scope">Весь диск</string>
+    <string name="pc_files_types">Другие типы файлов</string>
+</resources>

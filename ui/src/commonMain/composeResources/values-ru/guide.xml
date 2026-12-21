@@ -1,0 +1,16 @@
+<resources>
+    <string name="quick_guide_title">Краткий гид</string>
+    <string name="quick_guide_step">Шаг %1$d из %2$d</string>
+    <string name="quick_guide_skip">Пропустить</string>
+    <string name="quick_guide_next">Дальше</string>
+    <string name="quick_guide_done">Понятно</string>
+    <string name="quick_guide_channel_title">Личный канал Telegram</string>
+    <string name="quick_guide_channel_body">После входа откройте свой диск или создайте новый. Файлы хранятся в сообщениях закрытого канала в вашем аккаунте Telegram.</string>
+    <string name="quick_guide_channel_hint">Не добавляйте подписчиков и не удаляйте сообщения с файлами.</string>
+    <string name="quick_guide_files_title">Фото и файлы</string>
+    <string name="quick_guide_files_body">В разделе «%1$s» снимки и видео собраны по датам. В разделе «%2$s» они лежат в папках вместе с документами.</string>
+    <string name="quick_guide_files_hint">Чтобы добавить файл, откройте «%1$s», нажмите «+» и выберите «%2$s».</string>
+    <string name="quick_guide_backup_title">Автозагрузка по желанию</string>
+    <string name="quick_guide_backup_body">По умолчанию автозагрузка выключена. Если включить её и выбрать папки, диск скопирует из них и старые, и новые файлы.</string>
+    <string name="quick_guide_backup_hint">Выбор можно изменить позже в разделе «%1$s» → «%2$s».</string>
+</resources>

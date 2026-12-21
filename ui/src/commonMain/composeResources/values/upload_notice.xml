@@ -1,0 +1,7 @@
+<resources>
+    <string name="home_upload_complete">All files uploaded</string>
+    <string name="home_upload_running">Uploading files</string>
+    <string name="home_upload_queued">Uploads queued</string>
+    <string name="home_upload_problem">Uploads failed</string>
+    <string name="home_upload_awaiting_save">Uploads ready to save</string>
+</resources>

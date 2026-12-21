@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="launcher_monet_background">@android:color/system_accent1_900</color>
+    <color name="launcher_monet_eyes">@android:color/system_accent1_200</color>
+    <color name="launcher_monet_pupils">@android:color/system_accent1_900</color>
+</resources>
