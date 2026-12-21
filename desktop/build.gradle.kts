@@ -39,6 +39,7 @@ val generateBuildInfo = tasks.register("generateBuildInfo") {
 
 kotlin.sourceSets.named("main") {
     kotlin.srcDir(generateBuildInfo)
+    resources.srcDir(rootProject.tasks.named("generateBambooBinding"))
 }
 
 compose.resources {

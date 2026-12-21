@@ -46,6 +46,7 @@ kotlin {
             dependsOn(jvmCommonMain)
         }
         named("desktopTest") {
+            resources.srcDir(rootProject.tasks.named("generateBambooBinding"))
             dependencies {
                 implementation(compose.desktop.currentOs)
                 implementation(libs.cmp.ui.test.junit4)

@@ -43,20 +43,21 @@ class TelegramAuthRepositoryImpl(
         }
         settingsRepository.setTelegramCredentials(credentials)
         return runTelegram {
-            telegramClient.start(credentials)
+            telegramClient.start(settingsRepository::getTelegramCredentials)
             proxyRepository.applyActive()
         }
     }
 
     override suspend fun startFromStoredCredentials(): AppResult<Boolean> {
-        val credentials = settingsRepository.getTelegramCredentials()
-            ?: return if (settingsRepository.hasStoredTelegramCredentials()) {
+        if (settingsRepository.getTelegramCredentials() == null) {
+            return if (settingsRepository.hasStoredTelegramCredentials()) {
                 AppResult.Failure(AppError.InvalidApiCredentials)
             } else {
                 AppResult.Success(false)
             }
+        }
         return when (val result = runTelegram {
-            telegramClient.start(credentials)
+            telegramClient.start(settingsRepository::getTelegramCredentials)
             proxyRepository.applyActive()
         }) {
             is AppResult.Success -> AppResult.Success(true)

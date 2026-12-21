@@ -71,7 +71,7 @@ class DesktopTelegramClient(
     private var client: TdNativeClient? = null
 
     @Volatile
-    private var credentials: TelegramCredentials? = null
+    private var credentialSource: (suspend () -> TelegramCredentials?)? = null
 
     @Volatile
     private var parametersReady = false
@@ -102,9 +102,9 @@ class DesktopTelegramClient(
     private val activeClaims = ConcurrentHashMap<Int, Int>()
     private val claimCounts = ConcurrentHashMap<Int, Long>()
 
-    override suspend fun start(credentials: TelegramCredentials) {
+    override suspend fun start(credentialSource: suspend () -> TelegramCredentials?) {
         clientMutex.withLock {
-            this.credentials = credentials
+            this.credentialSource = credentialSource
             val failed = _authState.value is TelegramAuthState.Failed
             if (client == null || failed || _authState.value == TelegramAuthState.Closed) {
                 if (failed) {
@@ -231,7 +231,6 @@ class DesktopTelegramClient(
     }
 
     private suspend fun sendTdlibParameters(generation: Int) {
-        val creds = credentials ?: return
         var activeClient = client
         var waitedMs = 0
         while (activeClient == null && waitedMs < CLIENT_WAIT_LIMIT_MS) {
@@ -245,6 +244,19 @@ class DesktopTelegramClient(
             return
         }
         val base = File(storagePaths.filesDir, "tdlib")
+        val source = credentialSource ?: return
+        val creds = try {
+            source()
+        } catch (cancelled: kotlinx.coroutines.CancellationException) {
+            throw cancelled
+        } catch (_: Exception) {
+            null
+        }
+        if (generation != clientGeneration || credentialSource == null) return
+        if (creds == null) {
+            _authState.value = TelegramAuthState.Failed("Telegram configuration unavailable")
+            return
+        }
         val parameters = TdApi.SetTdlibParameters().apply {
             useTestDc = false
             databaseDirectory = File(base, "db").absolutePath
@@ -271,7 +283,8 @@ class DesktopTelegramClient(
                     base.deleteRecursively()
                     scope.launch { sendTdlibParameters(generation) }
                 } else {
-                    _authState.value = TelegramAuthState.Failed(result.message)
+                    // A native error can include request parameters. Keep only the status code.
+                    _authState.value = TelegramAuthState.Failed("Telegram setup failed (${result.code})")
                 }
             } else {
                 parametersReady = true
@@ -342,7 +355,7 @@ class DesktopTelegramClient(
     }
 
     override suspend fun restartAuthentication() {
-        val current = credentials ?: return
+        val current = credentialSource ?: return
         clientMutex.withLock {
             // Close alone restores the pending QR on the next launch. Only reset a
             // pre-login attempt. A scanned code may already have advanced the session.
@@ -398,7 +411,7 @@ class DesktopTelegramClient(
         }
         clientMutex.withLock {
             client = null
-            credentials = null
+            credentialSource = null
             _authState.value = TelegramAuthState.Closed
         }
         File(storagePaths.filesDir, "tdlib").deleteRecursively()

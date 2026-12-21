@@ -92,9 +92,31 @@ android {
     }
 }
 
+abstract class PackageBinding : DefaultTask() {
+    @get:InputDirectory
+    @get:PathSensitive(PathSensitivity.RELATIVE)
+    abstract val source: DirectoryProperty
+    @get:OutputDirectory
+    abstract val output: DirectoryProperty
+
+    @get:Inject
+    abstract val fileSystem: FileSystemOperations
+    @TaskAction fun copyBinding() {
+        fileSystem.sync {
+            from(source)
+            into(output)
+        }
+    }
+}
+
 @Suppress("UnstableApiUsage")
 androidComponents {
     onVariants { variant ->
+        val binding = tasks.register<PackageBinding>("package${variant.name.replaceFirstChar { it.uppercase() }}Binding") {
+            dependsOn(rootProject.tasks.named("generateBambooBinding"))
+            source.set(rootProject.layout.buildDirectory.dir("generated/bambooBinding"))
+        }
+        checkNotNull(variant.sources.resources).addGeneratedSourceDirectory(binding, PackageBinding::output)
         variant.outputs.forEach { output ->
             val abi = output.filters
                 .find { it.filterType == FilterConfiguration.FilterType.ABI }

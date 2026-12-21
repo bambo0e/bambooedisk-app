@@ -1,5 +1,8 @@
 package com.drdisagree.teledrive.presentation.di
 
+import com.drdisagree.teledrive.core.telegram.ApplicationIdentity
+import com.drdisagree.teledrive.presentation.onboarding.bambooIdentity
+
 import com.drdisagree.teledrive.presentation.AppViewModel
 import com.drdisagree.teledrive.presentation.channels.ChannelsViewModel
 import com.drdisagree.teledrive.presentation.collection.CollectionViewModel
@@ -23,6 +26,7 @@ import org.koin.dsl.module
 import com.drdisagree.teledrive.presentation.common.UserNotices
 
 val sharedUiModule = module {
+    single<ApplicationIdentity> { ApplicationIdentity { bambooIdentity } }
     singleOf(::PreviewContentResolver)
     singleOf(::FileClipboard)
     single { UserNotices() }

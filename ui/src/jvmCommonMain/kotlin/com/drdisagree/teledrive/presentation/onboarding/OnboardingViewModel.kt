@@ -166,7 +166,11 @@ class OnboardingViewModel(
         if (_uiState.value.working || _uiState.value.step != OnboardingStep.WELCOME) return
         if (identity == null) {
             _uiState.update { it.copy(error = UiText.Plain(
-                "В этой тестовой сборке подключение к Telegram не настроено. Обновите приложение до подключённой версии."
+                if (isBambooPreview) {
+                    "В этой тестовой сборке подключение к Telegram не настроено. Обновите приложение до подключённой версии."
+                } else {
+                    "Не удалось загрузить параметры входа. Установите приложение заново из проверенного источника."
+                }
             )) }
             return
         }

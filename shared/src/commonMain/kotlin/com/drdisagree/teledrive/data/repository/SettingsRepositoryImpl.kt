@@ -2,10 +2,11 @@
 package com.drdisagree.teledrive.data.repository
 
 import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.MutablePreferences
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import com.drdisagree.teledrive.core.crypto.CredentialCipher
-import kotlin.io.encoding.Base64
+import com.drdisagree.teledrive.core.telegram.ApplicationIdentity
 import com.drdisagree.teledrive.core.telegram.TelegramCredentials
 import com.drdisagree.teledrive.data.local.preferences.PreferenceKeys
 import com.drdisagree.teledrive.domain.model.AppLanguage
@@ -13,13 +14,15 @@ import com.drdisagree.teledrive.domain.model.FileSortField
 import com.drdisagree.teledrive.domain.model.ThemeColor
 import com.drdisagree.teledrive.domain.model.UserPreferences
 import com.drdisagree.teledrive.domain.repository.SettingsRepository
+import kotlin.io.encoding.Base64
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 
 class SettingsRepositoryImpl(
     private val dataStore: DataStore<Preferences>,
-    private val credentialCipher: CredentialCipher
+    private val credentialCipher: CredentialCipher,
+    private val applicationIdentity: ApplicationIdentity = ApplicationIdentity { null }
 ) : SettingsRepository {
 
     override val preferences: Flow<UserPreferences> = dataStore.data.map { it.toUserPreferences() }
@@ -33,15 +36,36 @@ class SettingsRepositoryImpl(
 
     override suspend fun hasStoredTelegramCredentials(): Boolean {
         val data = dataStore.data.first()
-        return data[PreferenceKeys.API_ID_ENCRYPTED] != null &&
-                data[PreferenceKeys.API_HASH_ENCRYPTED] != null
+        return data[PreferenceKeys.USE_BUNDLED_TELEGRAM_IDENTITY] == true ||
+                (data[PreferenceKeys.API_ID_ENCRYPTED] != null &&
+                        data[PreferenceKeys.API_HASH_ENCRYPTED] != null)
     }
 
     override suspend fun getTelegramCredentials(): TelegramCredentials? {
         val data = dataStore.data.first()
+        if (data[PreferenceKeys.USE_BUNDLED_TELEGRAM_IDENTITY] == true) return applicationIdentity.read()
         val apiIdEnc = data[PreferenceKeys.API_ID_ENCRYPTED] ?: return null
         val apiHashEnc = data[PreferenceKeys.API_HASH_ENCRYPTED] ?: return null
-        return runCatching {
+        val credentials = decodeTelegramCredentials(apiIdEnc, apiHashEnc) ?: return null
+        if (credentials != applicationIdentity.read()) return credentials
+
+        // Check the original ciphertext inside the transaction so a logout or a new login wins.
+        val current = dataStore.edit {
+            if (it[PreferenceKeys.USE_BUNDLED_TELEGRAM_IDENTITY] != true &&
+                it[PreferenceKeys.API_ID_ENCRYPTED] == apiIdEnc &&
+                it[PreferenceKeys.API_HASH_ENCRYPTED] == apiHashEnc
+            ) {
+                it.storeBundledIdentity()
+            }
+        }
+        if (current[PreferenceKeys.USE_BUNDLED_TELEGRAM_IDENTITY] == true) return applicationIdentity.read()
+        val currentId = current[PreferenceKeys.API_ID_ENCRYPTED] ?: return null
+        val currentHash = current[PreferenceKeys.API_HASH_ENCRYPTED] ?: return null
+        return decodeTelegramCredentials(currentId, currentHash)
+    }
+
+    private fun decodeTelegramCredentials(apiIdEnc: String, apiHashEnc: String): TelegramCredentials? =
+        runCatching {
             TelegramCredentials(
                 apiId = credentialCipher.decrypt(Base64.decode(apiIdEnc))
                     .decodeToString()
@@ -49,12 +73,16 @@ class SettingsRepositoryImpl(
                 apiHash = credentialCipher.decrypt(Base64.decode(apiHashEnc)).decodeToString()
             )
         }.getOrNull()
-    }
 
     override suspend fun setTelegramCredentials(credentials: TelegramCredentials) {
+        if (credentials == applicationIdentity.read()) {
+            dataStore.edit { it.storeBundledIdentity() }
+            return
+        }
         val apiIdEnc = Base64.encode(credentialCipher.encrypt(credentials.apiId.toString().encodeToByteArray()))
         val apiHashEnc = Base64.encode(credentialCipher.encrypt(credentials.apiHash.encodeToByteArray()))
         dataStore.edit {
+            it.remove(PreferenceKeys.USE_BUNDLED_TELEGRAM_IDENTITY)
             it[PreferenceKeys.API_ID_ENCRYPTED] = apiIdEnc
             it[PreferenceKeys.API_HASH_ENCRYPTED] = apiHashEnc
         }
@@ -62,9 +90,16 @@ class SettingsRepositoryImpl(
 
     override suspend fun clearTelegramCredentials() {
         dataStore.edit {
+            it.remove(PreferenceKeys.USE_BUNDLED_TELEGRAM_IDENTITY)
             it.remove(PreferenceKeys.API_ID_ENCRYPTED)
             it.remove(PreferenceKeys.API_HASH_ENCRYPTED)
         }
+    }
+
+    private fun MutablePreferences.storeBundledIdentity() {
+        this[PreferenceKeys.USE_BUNDLED_TELEGRAM_IDENTITY] = true
+        remove(PreferenceKeys.API_ID_ENCRYPTED)
+        remove(PreferenceKeys.API_HASH_ENCRYPTED)
     }
 
     private fun Preferences.toUserPreferences(): UserPreferences {

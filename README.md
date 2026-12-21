@@ -3,6 +3,7 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/bambo0e/bambooedisk-app/releases/tag/v1.1.6"><b>Скачать 1.1.6</b></a>　·　
   <a href="#первый-запуск"><b>Первый запуск</b></a>　·　
   <a href="docs/BUILD.md"><b>Сборка</b></a>　·　
   <a href="docs/Apple-macOS.ru.md"><b>На Mac</b></a>　·　
@@ -11,9 +12,21 @@
 
 **bambooedisk** — неофициальный клиент на базе [Telegram API](https://core.telegram.org/api). Выберите на телефоне папку камеры, а на компьютере откройте тот же диск и сохраните снимки по папкам. Файлы хранятся в закрытом канале вашего аккаунта Telegram.
 
-**Версия 1.1.4 · Открытая бета**　 [Собрать из исходников →](docs/BUILD.md)
+## Скачать bambooedisk 1.1.6
 
-В режиме Preview можно посмотреть интерфейс на примерах без входа. Для своей сборки с Telegram разработчику понадобятся [реквизиты приложения](https://core.telegram.org/api/obtaining_api_id). Пользователь уже настроенной сборки входит со своим аккаунтом.
+| Система | Установщик | Размер |
+| :--- | :--- | ---: |
+| **Windows** · x64 | [**Скачать EXE**](https://github.com/bambo0e/bambooedisk-app/releases/download/v1.1.6/bambooedisk-1.1.6-Windows-x64.exe) | 217 МБ |
+| **macOS** · Apple Silicon | [**Скачать DMG**](https://github.com/bambo0e/bambooedisk-app/releases/download/v1.1.6/bambooedisk-1.1.6-Mac-Apple-Silicon.dmg) | 210 МБ |
+| **Android** · универсальный APK | [**Скачать APK**](https://github.com/bambo0e/bambooedisk-app/releases/download/v1.1.6/bambooedisk-1.1.6-Android.apk) | 103 МБ |
+
+**Войдите в Telegram по QR-коду или номеру телефона.** В готовых сборках API-ключи уже настроены. Автозагрузка начнётся только после того, как вы включите её и выберете папки.
+
+[Открытая бета · Установка и контрольные суммы SHA-256](https://github.com/bambo0e/bambooedisk-app/releases/tag/v1.1.6) · [Собрать из исходников](docs/BUILD.md)
+
+В Windows у приложения нет подписи издателя. Сборка для Mac рассчитана на чипы серии M и не прошла нотариальное заверение Apple. [Как установить на Mac](docs/Apple-macOS.ru.md)
+
+В режиме Preview можно посмотреть интерфейс на примерах без входа. Для своей сборки с Telegram разработчику понадобятся [реквизиты приложения](https://core.telegram.org/api/obtaining_api_id).
 
 ## Первый запуск
 
@@ -56,7 +69,7 @@
 
 Приложение написано на Kotlin и Compose Multiplatform. Интерфейс расположен в [ui](ui), работа с Telegram и файлами в [shared](shared), системная интеграция в [android](android) и [desktop](desktop).
 
-[Сборка и тестирование](docs/BUILD.md) · [Как предложить правку](CONTRIBUTING.md) · [Изменения в 1.1.4](CHANGELOG.md)
+[Сборка и тестирование](docs/BUILD.md) · [Как предложить правку](CONTRIBUTING.md) · [Изменения в 1.1.6](CHANGELOG.md)
 
 ## Авторы и лицензии
 

@@ -16,7 +16,8 @@ interface TelegramClient {
     val connectionState: StateFlow<TelegramConnectionState>
 
     /** Safe to call repeatedly. */
-    suspend fun start(credentials: TelegramCredentials)
+    /** Keep only a source, including across authentication restarts. */
+    suspend fun start(credentialSource: suspend () -> TelegramCredentials?)
 
     /** Returns only verified personal drives. An incomplete search fails instead of reporting none. */
     suspend fun listStorageChannels(knownChatIds: List<Long> = emptyList()): List<StorageChannel>

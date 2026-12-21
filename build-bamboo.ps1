@@ -67,7 +67,8 @@ try {
         $outputs += Copy-Item -LiteralPath $msi.FullName -Destination "$out/bambooedisk-$flavor-Windows-x64.msi" -PassThru
         if ($Release) {
             $exe = Get-Item -LiteralPath "desktop/build/compose/binaries/main/exe/bambooedisk-$version.exe"
-            $outputs += Copy-Item -LiteralPath $exe.FullName -Destination "$out/bambooedisk-$flavor-Windows-x64.exe" -PassThru
+            # jpackage marks the EXE read-only. Replace the previous generated copy on rebuild.
+            $outputs += Copy-Item -LiteralPath $exe.FullName -Destination "$out/bambooedisk-$flavor-Windows-x64.exe" -Force -PassThru
         }
     }
     foreach ($item in $outputs) {

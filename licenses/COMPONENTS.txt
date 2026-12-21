@@ -1,9 +1,10 @@
-bambooedisk 1.1.4
+bambooedisk 1.1.6
 
 The original project and source modifications are available under Apache-2.0.
 For the combined desktop program see GPL-3.0.txt. Third-party components
 are distributed under their own licenses. Corresponding sources and build scripts
-for this version are at https://github.com/bambo0e/bambooedisk-app/tree/v1.1.4
+for this version are included with the source distribution of bambooedisk.
+Project: https://github.com/bambo0e/bambooedisk-app
 
 Desktop video playback
   vlcj 4.12.1 and vlcj-natives 4.12.0, GNU GPL v3

@@ -37,6 +37,7 @@ kotlin {
             }
         }
         val jvmCommonMain = create("jvmCommonMain") {
+            kotlin.srcDir(rootProject.tasks.named("generateBambooSeed"))
             dependsOn(commonMain.get())
         }
         val jvmCommonTest = create("jvmCommonTest") {

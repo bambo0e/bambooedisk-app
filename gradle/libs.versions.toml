@@ -1,9 +1,9 @@
 # Modified for bambooedisk. See NOTICE.
 [versions]
 #noinspection UnusedVersionCatalogEntry
-appVersion = "1.1.4"
+appVersion = "1.1.6"
 #noinspection UnusedVersionCatalogEntry
-appVersionCode = "7"
+appVersionCode = "9"
 agp = "9.4.1"
 kotlin = "2.4.21"
 ksp = "2.3.11"

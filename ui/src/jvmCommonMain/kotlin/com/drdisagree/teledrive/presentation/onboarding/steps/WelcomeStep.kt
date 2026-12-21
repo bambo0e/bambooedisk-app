@@ -27,7 +27,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.drdisagree.teledrive.presentation.common.resolve
 import com.drdisagree.teledrive.presentation.onboarding.OnboardingUiState
-import com.drdisagree.teledrive.presentation.onboarding.bambooIdentity
+import com.drdisagree.teledrive.presentation.onboarding.isBambooPreview
 import com.drdisagree.teledrive.presentation.platform.LocalPlatformCapabilities
 import com.drdisagree.teledrive.presentation.theme.*
 
@@ -37,7 +37,7 @@ internal fun WelcomeStep(
     onQr: () -> Unit,
     onPhone: () -> Unit,
     onOpenProxy: () -> Unit,
-    connected: Boolean = bambooIdentity != null,
+    connected: Boolean = !isBambooPreview,
     desktop: Boolean = LocalPlatformCapabilities.current.usesPointerSelection
 ) {
     var details by rememberSaveable { mutableStateOf(false) }

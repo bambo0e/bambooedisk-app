@@ -14,6 +14,7 @@ object PreferenceKeys {
     val STORAGE_CHAT_ID = longPreferencesKey("storage_chat_id")
     val API_ID_ENCRYPTED = stringPreferencesKey("api_id_enc")
     val API_HASH_ENCRYPTED = stringPreferencesKey("api_hash_enc")
+    val USE_BUNDLED_TELEGRAM_IDENTITY = booleanPreferencesKey("use_bundled_telegram_identity")
 
     val AUTO_BACKUP_ENABLED = booleanPreferencesKey("auto_backup_enabled")
     val INSTANT_BACKUP_ENABLED = booleanPreferencesKey("instant_backup_enabled")
